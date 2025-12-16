@@ -1,0 +1,110 @@
+---
+title: Welcome to Wahine Cloud
+description: An overview of Wahine Cloud, a cloud-based platform for organizing and managing project documentation.
+---
+
+## Overview
+
+Wahine Cloud provides a comprehensive platform for you to organize, manage, and collaborate on project documentation. You create structured docs spaces, embed interactive components, and integrate with your existing tools. Built for teams, it supports version control, real-time editing, and customizable themes.
+
+<Columns cols={3}>
+  <Card title="Structured Docs" icon="book-open" href="/docs/spaces">
+    Organize content into hierarchical spaces with search and navigation.
+  </Card>
+  <Card title="Interactive Components" icon="zap" href="/docs/components">
+    Use rich MDX components like tabs, steps, and code examples.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="/docs/collaboration">
+    Enable real-time edits, comments, and role-based permissions.
+  </Card>
+</Columns>
+
+## Key Benefits and Features
+
+You benefit from Wahine Cloud's intuitive interface and powerful features. Key advantages include seamless integrations, responsive design across devices, and analytics for doc usage.
+
+<Callout kind="success">
+  Start building your docs space in under 5 minutes with our quickstart guide.
+</Callout>
+
+Here are the standout features:
+
+| Feature | Description |
+|---------|-------------|
+| Custom Domains | Host docs on your domain like `docs.yourcompany.com` |
+| Version History | Track changes and revert with Git-like versioning |
+| Search & SEO | Full-text search and automatic SEO optimization |
+| Embed Analytics | Integrate charts from tools like Google Analytics |
+
+## Get Started in Minutes
+
+Follow these steps to set up your first docs space.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at https://app.wahine.cloud with your email.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click "New Space" and name it for your project, like "API Docs".
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Create your first page using MDX. Here's a basic example:
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      // Fetch your docs config
+      const config = await fetch('https://api.wahine.cloud/v1/spaces/YOUR_SPACE_ID', {
+        headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+      }).then(res => res.json());
+      ```
+      ```python
+      import requests
+
+      response = requests.get(
+        'https://api.wahine.cloud/v1/spaces/YOUR_SPACE_ID',
+        headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+      )
+      config = response.json()
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Publish" icon="globe">
+    Hit publish to make your docs live on a custom URL.
+  </Step>
+</Steps>
+
+## Support and Resources
+
+Access help through multiple channels tailored to your needs.
+
+<Tabs>
+  <Tab title="Documentation" icon="book-open">
+    Explore full guides at `/docs`. Start with [Quickstart](/docs/quickstart).
+  </Tab>
+  <Tab title="Community" icon="users">
+    Join our Discord server for peer support and feature requests.
+  </Tab>
+  <Tab title="Enterprise Support" icon="shield">
+    Contact sales@wahine.cloud for dedicated support and SLAs.
+  </Tab>
+</Tabs>
+
+## Brand Guidelines
+
+Follow these guidelines to maintain consistency.
+
+<ExpandableGroup>
+  <Expandable title="Primary Color" default-open="true">
+    Use `#3B82F6` as your primary brand color for buttons and links.
+  </Expandable>
+  <Expandable title="Logo Usage">
+    Download the SVG logo from our assets kit. Avoid stretching or recoloring.
+  </Expandable>
+  <Expandable title="Typography">
+    Headings use Inter font at 24px+ for H2, 20px for H3.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Customize your space theme in settings to match `#3B82F6`.
+</Callout>

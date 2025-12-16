@@ -1,0 +1,136 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers about using Wahine Cloud for documentation management.
+---
+
+## Overview
+
+Wahine Cloud provides a centralized space to organize, manage, and collaborate on your project documentation. You encounter common issues with access, collaboration, privacy, or migrations. This page answers frequently asked questions with actionable steps.
+
+<Columns cols={2}>
+  <Card title="Quick Access Troubleshooting" icon="shield" href="#troubleshooting">
+    Resolve login and permission problems in minutes.
+  </Card>
+  <Card title="Collaboration Best Practices" icon="users" href="#collaboration">
+    Tips for teams to work efficiently.
+  </Card>
+  <Card title="Privacy & Compliance" icon="lock" href="#privacy">
+    How we protect your data.
+  </Card>
+  <Card title="Migrate to Wahine Cloud" icon="upload" href="#migration">
+    Seamless transition from other tools.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="Troubleshooting Access Issues" icon="alert-triangle">
+
+## Common Access Problems
+
+If you cannot log in or view pages, follow these steps.
+
+<Steps>
+  <Step title="Check Your Credentials" icon="key">
+    Verify your email and password. Reset via the forgot password link if needed.
+  </Step>
+  <Step title="Clear Browser Cache" icon="trash-2">
+    Clear cookies and cache, then reload the page.
+  </Step>
+  <Step title="Contact Admin" icon="mail">
+    Ask your workspace admin to check your permissions.
+
+    <Callout kind="tip">
+      Admins use the Members tab to assign roles like Editor or Viewer.
+    </Callout>
+  </Step>
+</Steps>
+
+<Callout kind="danger">
+  Two-factor authentication blocks suspicious logins. Enable it in Account Settings.
+</Callout>
+
+  </Tab>
+
+  <Tab title="Best Practices for Collaboration" icon="users">
+
+## Team Workflow Tips
+
+Optimize collaboration with these guidelines.
+
+- Assign clear roles: Owners manage billing, Editors update content, Viewers read-only.
+- Use version history to track changes.
+- Enable notifications for `@mentions` and page updates.
+
+<ExpandableGroup>
+  <Expandable title="How do I review changes?">
+    Click the History button on any page to see diffs and restore versions.
+  </Expandable>
+  <Expandable title="What about real-time editing?">
+    Multiple users edit simultaneously with live cursors and conflict resolution.
+  </Expandable>
+</ExpandableGroup>
+
+  </Tab>
+
+  <Tab title="Data Privacy and Compliance" icon="lock">
+
+## Security Standards
+
+Wahine Cloud prioritizes your data protection.
+
+| Feature              | Description                                      | Standards                  |
+|----------------------|--------------------------------------------------|----------------------------|
+| Encryption           | Data at rest and in transit                      | AES-256, TLS 1.3           |
+| Access Controls      | Role-based permissions                           | SOC 2 Type II, GDPR        |
+| Retention            | Configurable backups                             | HIPAA compliant options    |
+| Audits               | Full activity logs                               | ISO 27001                  |
+
+<Callout kind="info">
+  Review our [Privacy Policy](https://wahine.cloud/privacy) for details. Contact support@wahine.cloud for compliance questions.
+</Callout>
+
+All customer data stays in your region unless specified.
+
+  </Tab>
+
+  <Tab title="Migration from Other Tools" icon="upload">
+
+## Migrate Seamlessly
+
+Transfer content from tools like Notion, Confluence, or GitBook.
+
+```mermaid
+graph LR
+    A[Export from Old Tool] --> B[Convert to Markdown]
+    B --> C[Import to Wahine Cloud]
+    C --> D[Organize Pages]
+    D --> E[Go Live]
+```
+
+<Steps>
+  <Step title="Export Content" icon="download">
+    Download Markdown or HTML exports from your current tool.
+  </Step>
+  <Step title="Use CLI Tool" icon="terminal">
+
+    Install and run the migration CLI.
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install -g @wahine/cloud-cli
+wahine migrate --source notion.json --workspace your-workspace
+```
+```bash
+yarn global add @wahine/cloud-cli
+wahine migrate --source notion.json --workspace your-workspace
+```
+    </CodeGroup>
+
+  </Step>
+  <Step title="Verify and Publish" icon="check-circle">
+    Review imported pages and update links.
+  </Step>
+</Steps>
+
+  </Tab>
+</Tabs>

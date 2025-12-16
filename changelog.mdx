@@ -1,0 +1,120 @@
+---
+title: Changelog
+description: Track updates, new features, and improvements in Wahine Cloud.
+---
+
+## Recent Updates
+
+Wahine Cloud evolves rapidly to deliver better documentation experiences. You find all release notes here, organized by version. Each release includes new features, improvements, bug fixes, and occasional breaking changes.
+
+<Callout kind="info">
+  Subscribe to our RSS feed at `/rss.xml` or follow us on GitHub to stay updated on new releases.
+</Callout>
+
+<Update label="2024-10-25" description="v1.3.0" tags={["feature", "improvement"]}>
+  ## New Features
+
+  - Added real-time collaboration for shared documentation spaces.
+  - Introduced version history with diff viewer for pages.
+
+  ## Improvements
+
+  - Enhanced search with fuzzy matching and syntax highlighting.
+  - Optimized image uploads for faster CDN delivery.
+
+  ## Bug Fixes
+
+  - Fixed markdown rendering issues with nested lists.
+  - Resolved authentication token refresh errors in SDK.
+</Update>
+
+<Update label="2024-10-10" description="v1.2.0" tags={["bugfix", "security"]}>
+  ## Security Fixes
+
+  - Patched potential XSS vulnerability in custom HTML components.
+
+  ## Improvements
+
+  - Improved performance of large documentation sites by 40%.
+  - Added support for custom domains with automatic SSL.
+
+  ## Bug Fixes
+
+  - Fixed broken links in auto-generated sitemaps.
+  - Corrected API rate limiting for high-traffic sites.
+</Update>
+
+<Update label="2024-09-25" description="v1.1.0" tags={["feature", "breaking"]}>
+  ## New Features
+
+  - Launched AI-powered content suggestions for new pages.
+  - Integrated GitHub sync for seamless version control.
+
+  ## Breaking Changes
+
+  - Updated authentication flow: Replace `api_key` with `access_token` in all requests.
+  - Deprecated legacy `/v1/docs` endpoint; migrate to `/v2/docs`.
+
+  ## Bug Fixes
+
+  - Fixed sidebar navigation collapse on mobile devices.
+  - Resolved export failures for sites with embedded videos.
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade your Wahine Cloud installation. Always back up your data first.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Export your documentation space:
+
+    <CodeGroup tabs="CLI,API">
+    ```bash
+    wahine-cloud export --space my-docs --output backup.zip
+    ```
+    ```javascript
+    const wahine = require('@wahine/cloud-sdk');
+    await wahine.spaces.export('my-docs', 'backup.zip');
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Update Package" icon="package">
+    <Tabs>
+      <Tab title="npm" icon="package">
+        ```bash
+        npm update @wahine/cloud-sdk
+        ```
+      </Tab>
+      <Tab title="yarn" icon="package">
+        ```bash
+        yarn upgrade @wahine/cloud-sdk
+        ```
+      </Tab>
+      <Tab title="Docker" icon="docker">
+        ```bash
+        docker pull wahinecloud/docs:latest
+        docker-compose up -d
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Verify Migration" icon="check-circle">
+    Run health checks and test key features like search and exports.
+  </Step>
+</Steps>
+
+<Columns cols={2}>
+  <Card title="Full Release Notes" icon="book-open" href="https://github.com/wahine-cloud/docs/releases">
+    Dive into detailed commit history and contributor credits.
+  </Card>
+  <Card title="Upgrade Guide" icon="help-circle" href="/docs/upgrading">
+    Comprehensive migration steps for complex setups.
+  </Card>
+</Columns>
+
+<Expandable title="Older Releases" default-open="false">
+  View changelogs for v1.0.x and earlier in our [GitHub repository](https://github.com/wahine-cloud/docs/releases?after=v1.1.0).
+</Expandable>

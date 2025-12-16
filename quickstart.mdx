@@ -1,0 +1,122 @@
+---
+title: Quickstart Guide
+description: Set up your first documentation space and start organizing projects in minutes.
+---
+
+## Overview
+
+Get started with Wahine Cloud in minutes. Follow these steps to create your first documentation space, add projects, and upload documents. No prior experience required—you handle everything through the intuitive web interface or CLI.
+
+<Callout kind="tip">
+  Prerequisites: Create a free Wahine Cloud account at `https://app.wahine.cloud/signup` and obtain your `{API_KEY}` from the dashboard settings.
+</Callout>
+
+## Initial Setup and Onboarding
+
+Complete onboarding in under 5 minutes using these guided steps.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://app.wahine.cloud` and click **Sign Up**. Enter your email and create a strong password.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification email from Wahine Cloud. Click the link to activate your account.
+  </Step>
+  <Step title="Create Workspace" icon="home">
+    From the dashboard, select **New Workspace**. Name it `MyProjectDocs` and choose a description like "Central hub for project documentation".
+  </Step>
+  <Step title="Configure API Key" icon="key">
+    Navigate to **Settings > API Keys**. Generate a new key and copy it securely. Use `{YOUR_API_KEY}` in scripts.
+  </Step>
+</Steps>
+
+## Create Your First Project
+
+Organize your documentation by projects. Each project acts as a folder for related docs.
+
+<Columns cols={2}>
+  <Card title="Web UI Method" icon="globe" href="/docs/web-ui">
+    Use the dashboard to create projects visually.
+  </Card>
+  <Card title="CLI Method" icon="terminal" href="/docs/cli">
+    Automate project creation with commands.
+  </Card>
+</Columns>
+
+```bash
+wahine project create --workspace MyProjectDocs --name "API Reference" --description "REST API docs"
+```
+
+## Upload and Structure Documents
+
+Upload files via multiple methods. Structure them into folders for easy access.
+
+<Tabs>
+  <Tab title="Web UI" icon="upload">
+    Drag and drop Markdown, PDF, or text files into your project folder. Use the file tree to create subfolders like `guides/` or `api/`.
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    <CodeGroup tabs="Bash,PowerShell">
+      ```bash
+      wahine upload --project "API Reference" --file ./openapi.md --path api/spec/
+      wahine mkdir --project "API Reference" --path guides/quickstart
+      ```
+      ```powershell
+      wahine upload --project "API Reference" --file ./openapi.md --path api/spec/
+      wahine mkdir --project "API Reference" --path guides/quickstart
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="API" icon="zap">
+    Use the REST API for programmatic uploads.
+    
+    <Request tabs="cURL,JavaScript" show-lines="true">
+      ```bash
+      curl -X POST https://api.wahine.cloud/v1/projects/API%20Reference/documents \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -F "file=@./openapi.md" \
+        -F "path=api/spec/"
+      ```
+      ```javascript
+      const formData = new FormData();
+      formData.append('file', fs.createReadStream('./openapi.md'));
+      formData.append('path', 'api/spec/');
+      
+      await fetch('https://api.wahine.cloud/v1/projects/API%20Reference/documents', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${YOUR_API_KEY}` },
+        body: formData
+      });
+      ```
+    </Request>
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Supported formats: MDX, Markdown, PDF, TXT, JSON. Max file size: `<10MB` per upload.
+</Callout>
+
+## Basic Navigation
+
+```mermaid
+graph TD
+    A[Dashboard] --> B[Workspaces]
+    B --> C[Projects]
+    C --> D[Documents]
+    D --> E[Search]
+    E --> F[Editor]
+```
+
+Explore your space:
+
+- **Dashboard**: Overview of workspaces and recent activity.
+- **File Tree**: Left sidebar for browsing projects and folders.
+- **Search**: Global search with filters for projects or file types.
+- **Editor**: Inline editing for Markdown files with preview.
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Upload fails**: Check file size (`<10MB`) and `{API_KEY}` permissions.
+  - **Navigation slow**: Clear browser cache or switch to CLI for bulk operations.
+</Expandable>
+
+Your documentation space is now ready. Next, explore advanced features like version control and collaboration.
